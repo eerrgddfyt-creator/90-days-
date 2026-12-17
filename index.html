@@ -95,7 +95,11 @@ S=Object.assign({},BASE,S||{});
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Não foi possível salvar. Exporte um backup.')}};
 const g=n=>S.days[n]||{c:[],w:0,l:[]};
 const D=n=>S.days[n]||(S.days[n]={c:[0,0,0,0,0,0,0,0],w:0,l:[]});
-const pct=n=>Math.round(g(n).c.filter(Boolean).length/8*100);
+const tot=n=>g(n).n||11,feitos=n=>g(n).c.slice(0,tot(n)).filter(Boolean).length;
+const pct=n=>Math.round(feitos(n)/tot(n)*100);
+// dias passados já completos na rotina antiga (8 itens) continuam completos
+function migra(){if(S.v2)return;for(const n in S.days){const d=S.days[n];if(+n<S.cur&&d.c.slice(0,8).filter(Boolean).length==8)d.n=8}S.v2=1}
+migra();
 const T=n=>['A','B','R','A','B','R','R'][(n-1)%7];
 const ph=n=>n<=21?0:n<=77?1:n<=84?2:3;
 const WK=()=>S.wk||Math.min(13,Math.ceil(S.cur/7));
@@ -109,14 +113,21 @@ const IT=[
 [''],
 ['Descansar e beber água aos poucos ao longo do dia (meta no contador de água)'],
 ['Jantar: arroz, feijão, proteína e legume ou folha, descansar e tomar banho sem repetir o treino à noite'],
-['Ficar 1 h sem nada de tela antes de dormir, parar de beber água cerca de 1 h antes de deitar (só um gole pequeno se estiver com sede) e ir dormir às 23h']];
+['Ficar 1 h sem nada de tela antes de dormir, parar de beber água cerca de 1 h antes de deitar (só um gole pequeno se estiver com sede) e ir dormir às 23h'],
+['Lanche da tarde'],
+['Neck curls'],
+['Fruta']];
+const ORD=[0,1,2,3,4,8,10,9,5,6,7];
 const EX={A:[
 ['Flexões','3 × 8 a 15','60 a 90 s','Corpo reto, peito perto do chão. Sem força ainda? Apoie os joelhos ou as mãos num móvel firme.'],
 ['Remada com mochila ou na mesa firme','3 × 10 a 15','60 a 90 s','Puxe os cotovelos para trás com as costas retas. Na mesa, deite embaixo e puxe o peito até ela.'],
+['Flexão em V invertido (pike)','3 × 6 a 12','60 a 90 s','Quadril alto, formando um V. Dobre os cotovelos levando a cabeça em direção ao chão, à frente das mãos.'],
+['Encolhimento com mochila','3 × 12 a 20','60 s','Mochila pesada nas mãos, braços esticados. Suba os ombros em direção às orelhas, segure 1 s e desça devagar.'],
 ['Prancha','3 × 40 a 60 s','60 s','Cotovelos sob os ombros, corpo alinhado, barriga firme.']],
 B:[
 ['Agachamentos','3 × 15 a 25','60 a 90 s','Pés na largura dos ombros, joelhos na direção dos pés, calcanhar no chão.'],
 ['Avanços por perna','3 × 8 a 12','60 a 90 s','Passo largo, joelho de trás quase no chão, tronco ereto. Complete todas as reps de uma perna e troque.'],
+['Elevação de quadril no chão','3 × 15 a 20','60 s','Deitado, joelhos dobrados. Suba o quadril apertando o glúteo e desça devagar.'],
 ['Abdominais supra curtos','3 × 15 a 25','60 s','Suba só os ombros do chão, sem puxar o pescoço.'],
 ['Burpee','3 × 45 a 60 s','60 s','Ritmo constante, sem pressa. Se faltar fôlego, tire o salto e faça mais devagar.']]};
 const PH=[
@@ -137,16 +148,16 @@ function tick(){const e=$('#tm'),r=rem();if(e)e.textContent=fmt(r);if(tEnd&&r===
 function tStart(s){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}tEnd=Date.now()+s*1000;clearInterval(tInt);tInt=setInterval(tick,200);tick()}
 
 function rHoje(){
- const n=S.cur,d=g(n),t=T(n),p=ph(n),done=d.c.filter(Boolean).length,pc=Math.round(done/8*100);
+ const n=S.cur,d=g(n),t=T(n),p=ph(n),done=feitos(n),pc=pct(n);
  const opts=Array.from({length:90},(_,i)=>`<option value="${i+1}"${i+1==n?' selected':''}>Dia ${i+1} · ${DS[i%7]}</option>`).join('');
- const items=IT.map((it,i)=>{let tx=it[0];
+ const items=ORD.map(i=>{const it=IT[i];let tx=it[0];
   if(i==4)tx=t=='R'?'Dia de descanso: marcar como concluído, sem treino':'Treino único à tarde: '+NM[t]+'. Beba água em goles durante e depois do treino';
   return `<button class="it${d.c[i]?' ok':''}" data-a="chk" data-v="${i}"><b></b><span>${tx}${it[1]?`<em>${it[1]}</em>`:''}</span></button>`}).join('');
  const wk=t=='R'?'':`<div class="card"><h3>Treino de hoje</h3>${EX[t].map(e=>`<div class="ex"><strong>${e[0]}</strong><small>${p==2?e[1].replace('3 ×','2 ×'):e[1]} · descanso ${e[2]}</small></div>`).join('')}<p class="note">${PH[p][1]}</p></div>`;
  const w=d.w||0,wp=S.goal?Math.min(100,Math.round(w/S.goal*100)):0;
  return `<div class="sel"><button class="btn" data-a="day" data-v="-1" aria-label="Dia anterior">‹</button><select id="sel" aria-label="Escolher dia">${opts}</select><button class="btn" data-a="day" data-v="1" aria-label="Próximo dia">›</button></div>
  <div class="card"><span class="tag t${t}">${NM[t]}</span>
- <div class="row" style="align-items:baseline;margin-top:10px"><span class="pc">${pc}%</span><span class="note" style="margin:0">${done} de 8 itens</span></div>
+ <div class="row" style="align-items:baseline;margin-top:10px"><span class="pc">${pc}%</span><span class="note" style="margin:0">${done} de ${tot(n)} itens</span></div>
  <div class="bar"><i style="width:${pc}%"></i></div></div>
  ${items}${wk}
  <div class="card"><h3>Água do dia</h3>
@@ -231,7 +242,7 @@ document.addEventListener('change',e=>{
   const f=t.files[0];if(!f)return;
   if(!confirm('Importar este backup vai substituir os dados atuais. Continuar?')){t.value='';return}
   const r=new FileReader();
-  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o.days!=='object')throw 0;S=Object.assign({},BASE,o);save();toast('Backup importado');render()}catch(x){toast('Arquivo inválido. Escolha um backup .json do alenc.')}};
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o.days!=='object')throw 0;S=Object.assign({},BASE,o);migra();save();toast('Backup importado');render()}catch(x){toast('Arquivo inválido. Escolha um backup .json do alenc.')}};
   r.readAsText(f);return}
  else return;
  save();render()});
