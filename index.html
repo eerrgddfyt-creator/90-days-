@@ -98,8 +98,8 @@ const D=n=>S.days[n]||(S.days[n]={c:[0,0,0,0,0,0,0,0,0,0,0,0],w:0,l:[]});
 const tot=n=>g(n).n||12,feitos=n=>g(n).c.slice(0,tot(n)).filter(Boolean).length;
 const pct=n=>Math.round(feitos(n)/tot(n)*100);
 const feito=n=>pct(n)>=80;
-// dia certo pela data: dia 1 = 15/12/2026 (terça). Voltar/avançar continua valendo na tela.
-const HOJE=(()=>{const a=new Date(2026,11,15),b=new Date();b.setHours(0,0,0,0);return Math.min(90,Math.max(1,Math.floor((b-a)/864e5)+1))})();
+// dia certo pela data: dia 1 = 21/12/2026 (segunda), dia 90 = 20/03/2027 (sábado). Voltar/avançar continua valendo na tela.
+const HOJE=(()=>{const a=new Date(2026,11,21),b=new Date();b.setHours(0,0,0,0);return Math.min(90,Math.max(1,Math.floor((b-a)/864e5)+1))})();
 // dias passados já completos na rotina antiga (8 itens) continuam completos;
 // dias antes da gua sha (11 itens) não perdem porcentagem
 function migra(){if(!S.v2){for(const n in S.days){const d=S.days[n];if(+n<S.cur&&d.c.slice(0,8).filter(Boolean).length==8)d.n=8}S.v2=1}
@@ -156,7 +156,7 @@ function tStart(s){try{ac=ac||new(window.AudioContext||window.webkitAudioContext
 
 function rHoje(){
  const n=S.cur,d=g(n),t=T(n),p=ph(n),done=feitos(n),pc=pct(n);
- const opts=Array.from({length:90},(_,i)=>`<option value="${i+1}"${i+1==n?' selected':''}>Dia ${i+1} · ${DS[(i+1)%7]}</option>`).join('');
+ const opts=Array.from({length:90},(_,i)=>`<option value="${i+1}"${i+1==n?' selected':''}>Dia ${i+1} · ${DS[i%7]}</option>`).join('');
  const items=ORD.map(i=>{const it=IT[i];let tx=it[0];
   if(i==4)tx=t=='R'?'Dia de descanso: marcar como concluído, sem treino':'Treino único à tarde: '+NM[t]+'. Beba água em goles durante e depois do treino';
   return `<button class="it${d.c[i]?' ok':''}" data-a="chk" data-v="${i}"><b></b><span>${tx}${it[1]?`<em>${it[1]}</em>`:''}</span></button>`}).join('');
@@ -184,7 +184,7 @@ function rGrade(){
  for(let n=1;n<=90;n++){const p=pct(n);h+=`<button class="d${feito(n)?' ok':p>0?' pa':''}${n==HOJE?' cur':''}" data-a="go" data-v="${n}" aria-label="Dia ${n}, ${p}%">${n}</button>`}
  return `<h2>90 dias</h2><div class="card"><div class="grid">${h}</div>
  <div class="lg"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Feito (80% ou mais)</span><span><i style="background:#4a3a14;border-color:var(--pa)"></i>Parcial</span><span><i></i>Pendente</span></div>
- <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 foi terça, 15 de dezembro. Hoje é o dia ${HOJE}.</p></div>
+ <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 é segunda, 21 de dezembro, e o dia 90 é sábado, 20 de março de 2027. Hoje é o dia ${HOJE}.</p></div>
  ${PH.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('')}`}
 
 function rBib(){
