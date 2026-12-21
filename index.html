@@ -94,12 +94,18 @@ let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 S=Object.assign({},BASE,S||{});
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Não foi possível salvar. Exporte um backup.')}};
 const g=n=>S.days[n]||{c:[],w:0,l:[]};
-const D=n=>S.days[n]||(S.days[n]={c:[0,0,0,0,0,0,0,0],w:0,l:[]});
-const tot=n=>g(n).n||11,feitos=n=>g(n).c.slice(0,tot(n)).filter(Boolean).length;
+const D=n=>S.days[n]||(S.days[n]={c:[0,0,0,0,0,0,0,0,0,0,0,0],w:0,l:[]});
+const tot=n=>g(n).n||12,feitos=n=>g(n).c.slice(0,tot(n)).filter(Boolean).length;
 const pct=n=>Math.round(feitos(n)/tot(n)*100);
-// dias passados já completos na rotina antiga (8 itens) continuam completos
-function migra(){if(S.v2)return;for(const n in S.days){const d=S.days[n];if(+n<S.cur&&d.c.slice(0,8).filter(Boolean).length==8)d.n=8}S.v2=1}
+const feito=n=>pct(n)>=80;
+// dia certo pela data: dia 1 = 15/12/2026 (terça). Voltar/avançar continua valendo na tela.
+const HOJE=(()=>{const a=new Date(2026,11,15),b=new Date();b.setHours(0,0,0,0);return Math.min(90,Math.max(1,Math.floor((b-a)/864e5)+1))})();
+// dias passados já completos na rotina antiga (8 itens) continuam completos;
+// dias antes da gua sha (11 itens) não perdem porcentagem
+function migra(){if(!S.v2){for(const n in S.days){const d=S.days[n];if(+n<S.cur&&d.c.slice(0,8).filter(Boolean).length==8)d.n=8}S.v2=1}
+ if(!S.v3){for(const n in S.days){const d=S.days[n];if(+n<HOJE&&!d.n)d.n=11}S.v3=1}}
 migra();
+S.cur=HOJE;
 const T=n=>['A','B','R','A','B','R','R'][(n-1)%7];
 const ph=n=>n<=21?0:n<=77?1:n<=84?2:3;
 const WK=()=>S.wk||Math.min(13,Math.ceil(S.cur/7));
@@ -114,10 +120,11 @@ const IT=[
 ['Descansar e beber água aos poucos ao longo do dia (meta no contador de água)'],
 ['Jantar: arroz, feijão, proteína e legume ou folha, descansar e tomar banho sem repetir o treino à noite'],
 ['Ficar 1 h sem nada de tela antes de dormir, parar de beber água cerca de 1 h antes de deitar (só um gole pequeno se estiver com sede) e ir dormir às 23h'],
-['Lanche da tarde'],
+['Lanche da tarde','Se tiver em casa. Sem ele, o dia ainda conta com 80%.'],
 ['Neck curls'],
-['Fruta']];
-const ORD=[0,1,2,3,4,8,10,9,5,6,7];
+['Fruta','Se tiver em casa. Sem ela, o dia ainda conta com 80%.'],
+['Gua sha no rosto por 3 minutos','De manhã, depois do gelo, com a pele limpa e um pouco de creme ou óleo. Movimentos suaves, sempre para cima e para fora, sem apertar.']];
+const ORD=[0,1,11,2,3,4,8,10,9,5,6,7];
 const EX={A:[
 ['Flexões','3 × 8 a 15','60 a 90 s','Corpo reto, peito perto do chão. Sem força ainda? Apoie os joelhos ou as mãos num móvel firme.'],
 ['Remada com mochila ou na mesa firme','3 × 10 a 15','60 a 90 s','Puxe os cotovelos para trás com as costas retas. Na mesa, deite embaixo e puxe o peito até ela.'],
@@ -149,7 +156,7 @@ function tStart(s){try{ac=ac||new(window.AudioContext||window.webkitAudioContext
 
 function rHoje(){
  const n=S.cur,d=g(n),t=T(n),p=ph(n),done=feitos(n),pc=pct(n);
- const opts=Array.from({length:90},(_,i)=>`<option value="${i+1}"${i+1==n?' selected':''}>Dia ${i+1} · ${DS[i%7]}</option>`).join('');
+ const opts=Array.from({length:90},(_,i)=>`<option value="${i+1}"${i+1==n?' selected':''}>Dia ${i+1} · ${DS[(i+1)%7]}</option>`).join('');
  const items=ORD.map(i=>{const it=IT[i];let tx=it[0];
   if(i==4)tx=t=='R'?'Dia de descanso: marcar como concluído, sem treino':'Treino único à tarde: '+NM[t]+'. Beba água em goles durante e depois do treino';
   return `<button class="it${d.c[i]?' ok':''}" data-a="chk" data-v="${i}"><b></b><span>${tx}${it[1]?`<em>${it[1]}</em>`:''}</span></button>`}).join('');
@@ -158,7 +165,8 @@ function rHoje(){
  return `<div class="sel"><button class="btn" data-a="day" data-v="-1" aria-label="Dia anterior">‹</button><select id="sel" aria-label="Escolher dia">${opts}</select><button class="btn" data-a="day" data-v="1" aria-label="Próximo dia">›</button></div>
  <div class="card"><span class="tag t${t}">${NM[t]}</span>
  <div class="row" style="align-items:baseline;margin-top:10px"><span class="pc">${pc}%</span><span class="note" style="margin:0">${done} de ${tot(n)} itens</span></div>
- <div class="bar"><i style="width:${pc}%"></i></div></div>
+ <div class="bar"><i style="width:${pc}%"></i></div>
+ <p class="note" style="margin:0">${pc>=80?'Dia feito ✓ (80% já conta)':'Com 80% o dia já conta como feito'}</p></div>
  ${items}${wk}
  <div class="card"><h3>Água do dia</h3>
  <div class="big">${w} ml <small>de ${S.goal} ml</small></div>
@@ -173,10 +181,10 @@ function rHoje(){
 
 function rGrade(){
  let h=DS.map(x=>`<div class="h">${x}</div>`).join('');
- for(let n=1;n<=90;n++){const p=pct(n);h+=`<button class="d${p==100?' ok':p>0?' pa':''}${n==S.cur?' cur':''}" data-a="go" data-v="${n}" aria-label="Dia ${n}, ${p}%">${n}</button>`}
+ for(let n=1;n<=90;n++){const p=pct(n);h+=`<button class="d${feito(n)?' ok':p>0?' pa':''}${n==HOJE?' cur':''}" data-a="go" data-v="${n}" aria-label="Dia ${n}, ${p}%">${n}</button>`}
  return `<h2>90 dias</h2><div class="card"><div class="grid">${h}</div>
- <div class="lg"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Concluído</span><span><i style="background:#4a3a14;border-color:var(--pa)"></i>Parcial</span><span><i></i>Pendente</span></div>
- <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 é uma segunda-feira.</p></div>
+ <div class="lg"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Feito (80% ou mais)</span><span><i style="background:#4a3a14;border-color:var(--pa)"></i>Parcial</span><span><i></i>Pendente</span></div>
+ <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 foi terça, 15 de dezembro. Hoje é o dia ${HOJE}.</p></div>
  ${PH.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('')}`}
 
 function rBib(){
@@ -186,8 +194,8 @@ function rBib(){
  <div class="card"><h3>Trocas econômicas de proteína</h3><ul><li>Carne</li><li>Ovo</li><li>Frango</li><li>Sardinha em lata</li><li>Fígado</li></ul><p class="note">Sempre com arroz, feijão e legume ou folha barata.</p></div>`}
 
 function stats(){
- let tot=0;for(let n=1;n<=90;n++)if(pct(n)==100)tot++;
- let n=S.cur;if(pct(n)<100)n--;let st=0;while(n>=1&&pct(n)==100){st++;n--}
+ let tot=0;for(let n=1;n<=90;n++)if(feito(n))tot++;
+ let n=HOJE;if(!feito(n))n--;let st=0;while(n>=1&&feito(n)){st++;n--}
  const w=Math.ceil(S.cur/7);let tr=0,pl=0;
  for(let i=(w-1)*7+1;i<=Math.min(90,w*7);i++)if(T(i)!='R'){pl++;if(g(i).c[4])tr++}
  return {tot,st,tr,pl}}
