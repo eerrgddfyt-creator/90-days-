@@ -157,9 +157,10 @@ function tStart(s){try{ac=ac||new(window.AudioContext||window.webkitAudioContext
 function rHoje(){
  const n=S.cur,d=g(n),t=T(n),p=ph(n),done=feitos(n),pc=pct(n);
  const opts=Array.from({length:90},(_,i)=>`<option value="${i+1}"${i+1==n?' selected':''}>Dia ${i+1} · ${DS[i%7]}</option>`).join('');
+ const CAT={0:'Manhã',4:'Tarde',6:'Noite'};
  const items=ORD.map(i=>{const it=IT[i];let tx=it[0];
   if(i==4)tx=t=='R'?'Dia de descanso: marcar como concluído, sem treino':'Treino único à tarde: '+NM[t]+'. Beba água em goles durante e depois do treino';
-  return `<button class="it${d.c[i]?' ok':''}" data-a="chk" data-v="${i}"><b></b><span>${tx}${it[1]?`<em>${it[1]}</em>`:''}</span></button>`}).join('');
+  return `${CAT[i]?`<div class="lb" style="font-size:16px;color:var(--tx);margin:14px 0 8px">${CAT[i]}</div>`:''}<button class="it${d.c[i]?' ok':''}" data-a="chk" data-v="${i}"><b></b><span>${tx}${it[1]?`<em>${it[1]}</em>`:''}</span></button>`}).join('');
  const wk=t=='R'?'':`<div class="card"><h3>Treino de hoje</h3>${EX[t].map(e=>`<div class="ex"><strong>${e[0]}</strong><small>${p==2?e[1].replace('3 ×','2 ×'):e[1]} · descanso ${e[2]}</small></div>`).join('')}<p class="note">${PH[p][1]}</p></div>`;
  const w=d.w||0,wp=S.goal?Math.min(100,Math.round(w/S.goal*100)):0;
  return `<div class="sel"><button class="btn" data-a="day" data-v="-1" aria-label="Dia anterior">‹</button><select id="sel" aria-label="Escolher dia">${opts}</select><button class="btn" data-a="day" data-v="1" aria-label="Próximo dia">›</button></div>
