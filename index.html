@@ -89,10 +89,10 @@ li{margin-bottom:6px}
 <div id="ts"></div>
 <script>
 const K='alenc90',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const BASE={cur:1,goal:4000,days:{},weeks:{},photos:{}};
+const BASE={cur:1,goal:4000,days:{},weeks:{},photos:{},photoImg:{},tab:'hoje',openTrain:false,timer:0,viewDay:0,viewDate:''};
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 S=Object.assign({},BASE,S||{});
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Não foi possível salvar. Exporte um backup.')}};
+const save=()=>{S.viewDay=S.cur;S.viewDate=new Date().toDateString();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Não foi possível salvar. Exporte um backup.')}};
 const g=n=>S.days[n]||{c:[],w:0,l:[]};
 const D=n=>S.days[n]||(S.days[n]={c:[0,0,0,0,0,0,0,0,0,0,0,0],w:0,l:[]});
 const tot=n=>g(n).n||12,feitos=n=>g(n).c.slice(0,tot(n)).filter(Boolean).length;
@@ -105,7 +105,9 @@ const HOJE=(()=>{const a=new Date(2026,11,21),b=new Date();b.setHours(0,0,0,0);r
 function migra(){if(!S.v2){for(const n in S.days){const d=S.days[n];if(+n<S.cur&&d.c.slice(0,8).filter(Boolean).length==8)d.n=8}S.v2=1}
  if(!S.v3){for(const n in S.days){const d=S.days[n];if(+n<HOJE&&!d.n)d.n=11}S.v3=1}}
 migra();
-S.cur=HOJE;
+// dia olhado ao voltar/avançar fica salvo no mesmo dia; no dia seguinte abre no dia certo
+const HOJEDATA=new Date().toDateString();
+S.cur=(S.viewDate==HOJEDATA&&S.viewDay)?S.viewDay:HOJE;
 const T=n=>['A','B','R','A','B','R','R'][(n-1)%7];
 const ph=n=>n<=21?0:n<=77?1:n<=84?2:3;
 const WK=()=>S.wk||Math.min(13,Math.ceil(S.cur/7));
@@ -145,14 +147,14 @@ const PH=[
 const WF=[['flex','Flexões (reps limpas)'],['rem','Remadas (reps limpas)'],['agach','Agachamentos (reps limpas)'],['avanc','Avanços por perna (reps limpas)'],['abd','Abdominais (reps limpas)'],['pran','Prancha (segundos)'],['burp','Burpee (segundos)']];
 const FOTOS=[1,15,30,45,60,75,90];
 const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-let tab='hoje',tEnd=0,tInt,ac,openTrain=false;
+let tab=S.tab||'hoje',tEnd=S.timer||0,tInt,ac,openTrain=!!S.openTrain;
 
 function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const rem=()=>tEnd?Math.max(0,Math.ceil((tEnd-Date.now())/1000)):0;
 function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[0,.3,.6].forEach(o=>{const s=ac.createOscillator(),v=ac.createGain();s.connect(v);v.connect(ac.destination);s.frequency.value=880;v.gain.value=.25;s.start(ac.currentTime+o);s.stop(ac.currentTime+o+.2)})}catch(e){}if(navigator.vibrate)navigator.vibrate([300,100,300])}
-function tick(){const e=$('#tm'),r=rem();if(e)e.textContent=fmt(r);if(tEnd&&r===0){tEnd=0;clearInterval(tInt);beep()}}
-function tStart(s){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}tEnd=Date.now()+s*1000;clearInterval(tInt);tInt=setInterval(tick,200);tick()}
+function tick(){const e=$('#tm'),r=rem();if(e)e.textContent=fmt(r);if(tEnd&&r===0){tEnd=0;S.timer=0;save();clearInterval(tInt);beep()}}
+function tStart(s){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}tEnd=Date.now()+s*1000;S.timer=tEnd;save();clearInterval(tInt);tInt=setInterval(tick,200);tick()}
 
 function rHoje(){
  const n=S.cur,d=g(n),t=T(n),p=ph(n),done=feitos(n),pc=pct(n);
@@ -211,8 +213,9 @@ function rProg(){
  ${WF.map(f=>`<label>${f[1]}<input inputmode="numeric" data-k="${f[0]}" value="${esc(wv[f[0]])}"></label>`).join('')}
  <p class="note" style="margin:0">Anote o máximo de repetições limpas. Salva sozinho ao digitar.</p></div>
  <div class="card"><h3>Fotos de acompanhamento</h3>
- ${FOTOS.map(n=>`<button class="it${S.photos[n]?' ok':''}" data-a="ph" data-v="${n}"><b></b><span>Dia ${n}: frente e perfil</span></button>`).join('')}
- <p class="note">Mesma luz, antes de comer. As fotos ficam só no seu celular; aqui você apenas marca.</p></div>
+ ${FOTOS.map(n=>`<button class="it${S.photos[n]?' ok':''}" data-a="ph" data-v="${n}"><b></b><span style="flex:1">Dia ${n}: frente e perfil</span><span data-a="phimg" data-v="${n}" style="color:var(--ac);font-weight:800;padding:10px">${S.photoImg&&S.photoImg[n]?'Trocar foto':'Guardar foto'}</span></button>${S.photoImg&&S.photoImg[n]?`<img src="${S.photoImg[n]}" alt="Foto do dia ${n}" style="width:100%;border-radius:14px;margin-bottom:8px">`:''}`).join('')}
+ <input id="phfile" type="file" accept="image/*" hidden>
+ <p class="note">Mesma luz, antes de comer. A foto guardada fica salva neste navegador e entra no backup.</p></div>
  <div class="card"><h3>Backup</h3><div class="row"><button class="btn pri" data-a="exp">Exportar JSON</button><button class="btn" data-a="imp">Importar JSON</button></div>
  <input id="imp" type="file" accept=".json,application/json" hidden>
  <p class="note">Tudo fica salvo neste navegador. Exporte de vez em quando para não perder seus dados.</p></div>`}
@@ -226,8 +229,8 @@ function render(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,v=+b.dataset.v;
- if(a=='train'){openTrain=!openTrain;render();return}
- else if(a=='tab'){tab=b.dataset.t;scrollTo(0,0)}
+ if(a=='train'){openTrain=!openTrain;S.openTrain=openTrain;save();render();return}
+ else if(a=='tab'){tab=b.dataset.t;S.tab=tab;scrollTo(0,0)}
  else if(a=='chk'){const d=D(S.cur);d.c[v]=d.c[v]?0:1}
  else if(a=='ex'){const d=D(S.cur);d.ex=d.ex||[];d.ex[v]=d.ex[v]?0:1}
  else if(a=='day')S.cur=Math.min(90,Math.max(1,S.cur+v));
@@ -235,8 +238,9 @@ document.addEventListener('click',e=>{
  else if(a=='w'){const d=D(S.cur);d.w+=v;d.l.push(v)}
  else if(a=='undo'){const d=D(S.cur),x=d.l.pop();if(x)d.w=Math.max(0,d.w-x)}
  else if(a=='tm'){tStart(v);return}
- else if(a=='ts'){tEnd=0;clearInterval(tInt);tick();return}
+ else if(a=='ts'){tEnd=0;S.timer=0;save();clearInterval(tInt);tick();return}
  else if(a=='wk')S.wk=v;
+ else if(a=='phimg'){const f=$('#phfile');f.dataset.n=v;f.click();return}
  else if(a=='ph')S.photos[v]=!S.photos[v];
  else if(a=='imp'){$('#imp').click();return}
  else if(a=='exp'){
@@ -250,6 +254,14 @@ document.addEventListener('change',e=>{
  const t=e.target;
  if(t.id=='sel')S.cur=+t.value;
  else if(t.id=='goal')S.goal=Math.max(0,+t.value||0);
+ else if(t.id=='phfile'){
+  const f=t.files[0];if(!f)return;const n=t.dataset.n,img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas'),m=800,k=Math.min(1,m/Math.max(img.width,img.height));
+   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   S.photoImg=S.photoImg||{};S.photoImg[n]=c.toDataURL('image/jpeg',.72);S.photos[n]=true;
+   save();toast('Foto do dia '+n+' guardada');render()};
+  img.src=URL.createObjectURL(f);return}
  else if(t.id=='imp'){
   const f=t.files[0];if(!f)return;
   if(!confirm('Importar este backup vai substituir os dados atuais. Continuar?')){t.value='';return}
@@ -264,6 +276,7 @@ document.addEventListener('input',e=>{
  if(t.dataset.k){const w=WK();(S.weeks[w]=S.weeks[w]||{})[t.dataset.k]=t.value;save()}});
 
 render();
+if(tEnd&&rem()>0)tInt=setInterval(tick,200);else if(tEnd){tEnd=0;S.timer=0;save()}
 </script>
 </body>
 </html>
