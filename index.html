@@ -90,7 +90,6 @@ header h1::before{content:"🎄 "}
 </style>
 </head>
 <body>
-<div id="lock" hidden><div class="t1">alenc · Rotina de 90 dias</div><div class="big2" id="lockT">--:--:--</div><div class="t2">Começa amanhã, quarta, 23 de dezembro.<br>À meia-noite o site abre. Dia 1 de 90.</div></div>
 <header><h1>alenc · Rotina de 90 dias</h1><span id="hd"></span></header>
 <main id="v"></main>
 <nav>
@@ -101,12 +100,6 @@ header h1::before{content:"🎄 "}
 </nav>
 <div id="ts"></div>
 <script>
-// site fechado até 00h de 23/12/2026 (dia 1)
-(function(){const alvo=new Date(2026,11,23,0,0,0).getTime(),el=document.getElementById('lock'),tx=document.getElementById('lockT');
-function upd(){const r=alvo-Date.now();if(r<=0){el.hidden=true;clearInterval(iv);return}
-el.hidden=false;const s=Math.ceil(r/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
-tx.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
-const iv=setInterval(upd,250);upd()})();
 const K='alenc90',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const BASE={cur:1,goal:4000,days:{},weeks:{},photos:{},photoImg:{},tab:'hoje',openTrain:false,timer:0,viewDay:0,viewDate:''};
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
