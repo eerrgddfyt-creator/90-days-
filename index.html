@@ -73,11 +73,16 @@ label{display:block;font-size:14px;color:var(--mu);font-weight:700;margin-bottom
 label input{margin-top:4px;color:var(--tx);font-weight:800;font-size:18px}
 ul{padding-left:20px;margin:6px 0}
 li{margin-bottom:6px}
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#lock .t1{font-size:20px;color:var(--mu);font-weight:700}
+#lock .big2{font-size:19vw;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;color:var(--ac)}
+#lock .t2{font-size:17px;color:var(--tx);font-weight:700;max-width:340px}
 #ts{position:fixed;left:14px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));background:var(--tx);color:var(--bg);font-weight:700;border-radius:12px;padding:12px 14px;z-index:9;display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div id="lock" hidden><div class="t1">alenc · Rotina de 90 dias</div><div class="big2" id="lockT">--:--:--</div><div class="t2">Começa amanhã, terça, 22 de dezembro.<br>À meia-noite o site abre. Dia 1 de 90.</div></div>
 <header><h1>alenc · Rotina de 90 dias</h1><span id="hd"></span></header>
 <main id="v"></main>
 <nav>
@@ -88,6 +93,12 @@ li{margin-bottom:6px}
 </nav>
 <div id="ts"></div>
 <script>
+// site fechado até 00h de 22/12/2026 (dia 1)
+(function(){const alvo=new Date(2026,11,22,0,0,0).getTime(),el=document.getElementById('lock'),tx=document.getElementById('lockT');
+function upd(){const r=alvo-Date.now();if(r<=0){el.hidden=true;clearInterval(iv);return}
+el.hidden=false;const s=Math.ceil(r/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+tx.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
+const iv=setInterval(upd,250);upd()})();
 const K='alenc90',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const BASE={cur:1,goal:4000,days:{},weeks:{},photos:{},photoImg:{},tab:'hoje',openTrain:false,timer:0,viewDay:0,viewDate:''};
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
@@ -98,8 +109,8 @@ const D=n=>S.days[n]||(S.days[n]={c:[0,0,0,0,0,0,0,0,0,0,0,0],w:0,l:[]});
 const tot=n=>g(n).n||12,feitos=n=>g(n).c.slice(0,tot(n)).filter(Boolean).length;
 const pct=n=>Math.round(feitos(n)/tot(n)*100);
 const feito=n=>pct(n)>=80;
-// dia certo pela data: dia 1 = 21/12/2026 (segunda), dia 90 = 20/03/2027 (sábado). Voltar/avançar continua valendo na tela.
-const HOJE=(()=>{const a=new Date(2026,11,21),b=new Date();b.setHours(0,0,0,0);return Math.min(90,Math.max(1,Math.floor((b-a)/864e5)+1))})();
+// dia certo pela data: dia 1 = 22/12/2026 (terça), dia 90 = 21/03/2027 (domingo). Voltar/avançar continua valendo na tela.
+const HOJE=(()=>{const a=new Date(2026,11,22),b=new Date();b.setHours(0,0,0,0);return Math.min(90,Math.max(1,Math.floor((b-a)/864e5)+1))})();
 // dias passados já completos na rotina antiga (8 itens) continuam completos;
 // dias antes da gua sha (11 itens) não perdem porcentagem
 function migra(){if(!S.v2){for(const n in S.days){const d=S.days[n];if(+n<S.cur&&d.c.slice(0,8).filter(Boolean).length==8)d.n=8}S.v2=1}
@@ -112,7 +123,7 @@ const T=n=>['A','B','R','A','B','R','R'][(n-1)%7];
 const ph=n=>n<=21?0:n<=77?1:n<=84?2:3;
 const WK=()=>S.wk||Math.min(13,Math.ceil(S.cur/7));
 const NM={A:'Dia A · Parte superior',B:'Dia B · Pernas e condicionamento',R:'Descanso'};
-const DS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const DS=['Ter','Qua','Qui','Sex','Sáb','Dom','Seg'];
 const IT=[
 ['Acordar e ficar 30 min sem celular e sem nada de tela'],
 ['Ir ao banheiro, escovar os dentes e passar gelo no rosto por 2 a 3 minutos','Use um pano fino e mantenha o gelo em movimento contínuo, sem encostar direto na pele.'],
@@ -188,7 +199,7 @@ function rGrade(){
  for(let n=1;n<=90;n++){const p=pct(n);h+=`<button class="d${feito(n)?' ok':p>0?' pa':''}${n==HOJE?' cur':''}" data-a="go" data-v="${n}" aria-label="Dia ${n}, ${p}%">${n}</button>`}
  return `<h2>90 dias</h2><div class="card"><div class="grid">${h}</div>
  <div class="lg"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Feito (80% ou mais)</span><span><i style="background:#4a3a14;border-color:var(--pa)"></i>Parcial</span><span><i></i>Pendente</span></div>
- <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 é segunda, 21 de dezembro, e o dia 90 é sábado, 20 de março de 2027. Hoje é o dia ${HOJE}.</p></div>
+ <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 é terça, 22 de dezembro, e o dia 90 é domingo, 21 de março de 2027. Hoje é o dia ${HOJE}.</p></div>
  ${PH.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('')}`}
 
 function rBib(){
