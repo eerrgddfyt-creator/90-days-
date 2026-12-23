@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d1320">
+<meta name="theme-color" content="#1b1530">
 <meta name="color-scheme" content="dark">
 <title>alenc · Rotina de 90 dias</title>
 <style>
-:root{--bg:#0d1320;--sf:#172036;--sf2:#212e4d;--tx:#f1f4fb;--mu:#a3b3d1;--ac:#6fd0ff;--ok:#5be39a;--pa:#ffc255;--bd:#33446b;color-scheme:dark}
+:root{--bg:#1b1530;--sf:#261f42;--sf2:#342b57;--tx:#f7f3ff;--mu:#bdb3da;--ac:#ffc857;--ok:#5ee0a0;--pa:#ffb38a;--bd:#463b70;--ink:#1b1530;--man:#ffc857;--tar:#ff7a6b;--noi:#a999ff;--agua:#4fd1e8;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:100px}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;padding:calc(84px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom))}
 header{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 header h1{font-size:17px;margin:0;font-weight:800}
-#hd{background:var(--ac);color:#06223a;font-weight:800;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--sf);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+#hd{background:var(--ac);color:var(--ink);font-weight:800;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--sf);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav button{background:none;border:0;color:var(--mu);font:inherit;font-size:13px;font-weight:700;padding:10px 2px 12px;min-height:60px}
 nav button b{display:block;font-size:20px;line-height:1.1}
 nav button.on{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
@@ -25,14 +25,14 @@ h3{font-size:17px;margin:0 0 8px}
 .note{color:var(--mu);font-size:14px;margin:8px 0 0}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .btn{flex:1;min-width:64px;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:12px;font:inherit;font-weight:700;min-height:52px;padding:8px 10px}
-.btn:active{background:var(--ac);color:#06223a}
-.btn.pri{background:var(--ac);color:#06223a;border-color:var(--ac)}
+.btn:active{background:var(--ac);color:var(--ink)}
+.btn.pri{background:var(--ac);color:var(--ink);border-color:var(--ac)}
 .bar{height:12px;background:var(--sf2);border-radius:9px;overflow:hidden;margin:8px 0}
-.bar i{transition:width .6s ease;display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
-.bar.w i{background:var(--ac)}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s ease}
+.bar.w i{background:var(--agua)}
 .pc{font-size:30px;font-weight:800}
 .tag{display:inline-block;border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px}
-.tA{background:#2a4d7a}.tB{background:#5a3d7a}.tR{background:#2f5a46}
+.tA{background:#4b3f8f}.tB{background:#8a3b57}.tR{background:#24664f}
 .sel{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 select,input{font:inherit;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:12px;min-height:52px;padding:6px 10px;width:100%}
 .sel select{font-weight:800;font-size:18px}
@@ -58,7 +58,7 @@ select,input{font:inherit;background:var(--sf2);color:var(--tx);border:1px solid
 .grid .h{text-align:center;color:var(--mu);font-size:12px;font-weight:700}
 .d{aspect-ratio:1;border-radius:10px;border:2px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;font-weight:800;font-size:15px;padding:0}
 .d.ok{background:var(--ok);color:#06301b;border-color:var(--ok)}
-.d.pa{background:#4a3a14;border-color:var(--pa)}
+.d.pa{background:#553044;border-color:var(--pa)}
 .d.cur{outline:3px solid var(--ac);outline-offset:1px}
 .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mu);margin:12px 0}
 .lg i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:5px;border:2px solid var(--bd)}
@@ -68,16 +68,21 @@ select,input{font:inherit;background:var(--sf2);color:var(--tx);border:1px solid
 .st span{font-size:13px;color:var(--mu)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
 .chips button{flex:0 0 48px;min-height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font:inherit;font-weight:800}
-.chips button.on{background:var(--ac);color:#06223a;border-color:var(--ac)}
+.chips button.on{background:var(--ac);color:var(--ink);border-color:var(--ac)}
 label{display:block;font-size:14px;color:var(--mu);font-weight:700;margin-bottom:10px}
 label input{margin-top:4px;color:var(--tx);font-weight:800;font-size:18px}
 ul{padding-left:20px;margin:6px 0}
 li{margin-bottom:6px}
-#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-#lock .t1{font-size:20px;color:var(--mu);font-weight:700}
-#lock .big2{font-size:19vw;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;color:var(--ac)}
-#lock .t2{font-size:17px;color:var(--tx);font-weight:700;max-width:340px}
 #ts{position:fixed;left:14px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));background:var(--tx);color:var(--bg);font-weight:700;border-radius:12px;padding:12px 14px;z-index:9;display:none}
+.hero{display:flex;gap:16px;align-items:center}
+.ring{flex:0 0 92px;height:92px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;background:radial-gradient(closest-side,var(--sf) 76%,transparent 77%),conic-gradient(var(--c,var(--ok)) calc(var(--p)*1%),var(--sf2) 0)}
+.per{display:flex;justify-content:space-between;margin:18px 0 8px;font-weight:800;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:4px}
+.lin{display:flex;gap:6px;margin-bottom:8px}.lin .it{margin:0;flex:1}
+.it strong{display:block}.it small{display:block;color:var(--mu);font-size:14px}
+.ab{flex:0 0 48px;border-radius:14px;border:1px solid var(--bd);background:var(--sf2);color:var(--ac);font-size:20px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--bd)}.kv b{text-align:right}
+#tf{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:8;background:var(--agua);color:var(--ink);border:0;border-radius:99px;padding:14px 18px;font:800 18px system-ui;font-variant-numeric:tabular-nums}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--agua);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -86,11 +91,13 @@ li{margin-bottom:6px}
 <main id="v"></main>
 <nav>
 <button data-a="tab" data-t="hoje"><b>☀</b>Hoje</button>
+<button data-a="tab" data-t="dash"><b>◔</b>Painel</button>
 <button data-a="tab" data-t="grade"><b>▦</b>90 dias</button>
-<button data-a="tab" data-t="bib"><b>☰</b>Biblioteca</button>
-<button data-a="tab" data-t="prog"><b>↗</b>Progresso</button>
+<button data-a="tab" data-t="bib"><b>☰</b>Treinos</button>
+<button data-a="tab" data-t="prog"><b>✎</b>Registro</button>
 </nav>
-<div id="ts"></div>
+<button id="tf" data-a="ts" aria-label="Parar cronômetro" hidden></button>
+<div id="ts" role="status"></div>
 <script>
 const K='alenc90',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const BASE={cur:1,goal:4000,days:{},weeks:{},photos:{},photoImg:{},tab:'hoje',openTrain:false,timer:0,viewDay:0,viewDate:''};
@@ -102,8 +109,11 @@ const D=n=>S.days[n]||(S.days[n]={c:[0,0,0,0,0,0,0,0,0,0,0,0],w:0,l:[]});
 const tot=n=>g(n).n||12,feitos=n=>g(n).c.slice(0,tot(n)).filter(Boolean).length;
 const pct=n=>Math.round(feitos(n)/tot(n)*100);
 const feito=n=>pct(n)>=80;
-// dia certo pela data: dia 1 = 23/12/2026 (quarta), dia 90 = 22/03/2027 (segunda). Voltar/avançar continua valendo na tela.
-const HOJE=(()=>{const a=new Date(2026,11,24),b=new Date();b.setHours(0,0,0,0);return Math.min(90,Math.max(1,Math.floor((b-a)/864e5)+1))})();
+// dia 1 = 24/12/2026 (quinta), dia 90 = 23/03/2027 (terça). Voltar/avançar continua valendo na tela.
+const INI=new Date(2026,11,24);
+const dif=()=>{const b=new Date();b.setHours(0,0,0,0);return Math.round((b-INI)/864e5)+1};
+const calc=()=>Math.min(90,Math.max(1,dif()));
+let HOJE=calc(),wkSel=0,hojeStr=new Date().toDateString();
 // dias passados já completos na rotina antiga (8 itens) continuam completos;
 // dias antes da gua sha (11 itens) não perdem porcentagem
 function migra(){if(!S.v2){for(const n in S.days){const d=S.days[n];if(+n<S.cur&&d.c.slice(0,8).filter(Boolean).length==8)d.n=8}S.v2=1}
@@ -114,7 +124,7 @@ const HOJEDATA=new Date().toDateString();
 S.cur=(S.viewDate==HOJEDATA&&S.viewDay)?S.viewDay:HOJE;
 const T=n=>['A','B','R','A','B','R','R'][(n-1)%7];
 const ph=n=>n<=21?0:n<=77?1:n<=84?2:3;
-const WK=()=>S.wk||Math.min(13,Math.ceil(S.cur/7));
+const WK=()=>wkSel||Math.min(13,Math.ceil(HOJE/7));
 const NM={A:'Dia A · Parte superior',B:'Dia B · Pernas e condicionamento',R:'Descanso'};
 const DS=['Qui','Sex','Sáb','Dom','Seg','Ter','Qua'];
 const IT=[
@@ -157,25 +167,26 @@ function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';clear
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const rem=()=>tEnd?Math.max(0,Math.ceil((tEnd-Date.now())/1000)):0;
 function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[0,.3,.6].forEach(o=>{const s=ac.createOscillator(),v=ac.createGain();s.connect(v);v.connect(ac.destination);s.frequency.value=880;v.gain.value=.25;s.start(ac.currentTime+o);s.stop(ac.currentTime+o+.2)})}catch(e){}if(navigator.vibrate)navigator.vibrate([300,100,300])}
-function tick(){const e=$('#tm'),r=rem();if(e)e.textContent=fmt(r);if(tEnd&&r===0){tEnd=0;S.timer=0;save();clearInterval(tInt);beep()}}
+function tick(){const e=$('#tm'),r=rem(),f=$('#tf');f.hidden=!r;f.textContent='■ '+fmt(r);if(e)e.textContent=fmt(r);if(tEnd&&r===0){tEnd=0;S.timer=0;save();clearInterval(tInt);beep()}}
 function tStart(s){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}tEnd=Date.now()+s*1000;S.timer=tEnd;save();clearInterval(tInt);tInt=setInterval(tick,200);tick()}
 
+const NOMES=['Sem tela ao acordar','Higiene e gelo no rosto','Água e café da manhã','Almoço','Treino','Água ao longo do dia','Jantar e banho','Desligar e dormir','Lanche da tarde','Neck curls','Fruta','Gua sha'];
+const PER=[['Manhã','man',[0,1,11,2,3]],['Tarde','tar',[4,8,10,9,5]],['Noite','noi',[6,7]]];
+const anel=p=>`<div class="ring" style="--p:${p}" role="img" aria-label="${p}%"><span>${p}%</span></div>`;
 function rHoje(){
- const n=S.cur,d=g(n),t=T(n),p=ph(n),done=feitos(n),pc=pct(n);
+ const n=S.cur,d=g(n),t=T(n),p=ph(n),pc=pct(n),fut=n>dif();
  const opts=Array.from({length:90},(_,i)=>`<option value="${i+1}"${i+1==n?' selected':''}>Dia ${i+1} · ${DS[i%7]}</option>`).join('');
- const CAT={0:'Manhã',4:'Tarde',6:'Noite'};
- const items=ORD.map(i=>{const it=IT[i];let tx=it[0];
-  if(i==4)tx=t=='R'?'Dia de descanso: marcar como concluído, sem treino':'Treino único à tarde: '+NM[t]+'. Beba água em goles durante e depois do treino';
-  const wk=i==4&&t!='R'?`<div class="card"><h3>Treino de hoje</h3>${EX[t].map((e,j)=>`<button class="it${(d.ex||[])[j]?' ok':''}" data-a="ex" data-v="${j}"><b></b><span><strong>${e[0]}</strong><br><small style="color:var(--mu)">${p==2?e[1].replace('3 ×','2 ×'):e[1]} · descanso ${e[2]}</small></span></button>`).join('')}<p class="note">${PH[p][1]}</p></div>`:'';
-  const arr=i==4&&t!='R'?`<span data-a="train" aria-label="Abrir treino de hoje" style="flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--ac);transform:rotate(${openTrain?180:0}deg);transition:transform .25s">▾</span>`:'';
-  return `${CAT[i]?`<div class="lb" style="font-size:16px;color:var(--tx);margin:14px 0 8px">${CAT[i]}</div>`:''}<button class="it${d.c[i]?' ok':''}" data-a="chk" data-v="${i}"><b></b><span style="flex:1">${tx}${it[1]?`<em>${it[1]}</em>`:''}</span>${arr}</button>${openTrain?wk:''}`}).join('');
+ const prox=ORD.find(i=>i<tot(n)&&!d.c[i]);
+ const treino=t=='R'?'':`<div class="card"><h3>Treino de hoje</h3>${EX[t].map((e,j)=>`<button class="it${(d.ex||[])[j]?' ok':''}" data-a="ex" data-v="${j}"><b></b><span><strong>${e[0]}</strong><small>${p==2?e[1].replace('3 ×','2 ×'):e[1]}, descanso ${e[2]}</small></span></button>`).join('')}<p class="note">${PH[p][1]}</p></div>`;
+ const item=i=>{const it=IT[i];let tx=it[0];
+  if(i==4)tx=t=='R'?'Dia de descanso: marcar como concluído, sem treino':NM[t]+'. Beba água em goles durante e depois';
+  return `<div class="lin"><button class="it${d.c[i]?' ok':''}" data-a="chk" data-v="${i}" aria-pressed="${!!d.c[i]}"><b></b><span><strong>${NOMES[i]}</strong>${tx&&tx!=NOMES[i]?`<small>${tx}</small>`:''}${it[1]?`<em>${it[1]}</em>`:''}</span></button>${i==4&&t!='R'?`<button class="ab" data-a="train" aria-label="Ver exercícios" aria-expanded="${openTrain}">${openTrain?'▴':'▾'}</button>`:''}</div>${i==4&&openTrain?treino:''}`};
+ const lista=PER.map(([nome,c,ids])=>{const v=ids.filter(i=>i<tot(n));return `<div class="per" style="--c:var(--${c})"><span>${nome}</span><span>${v.filter(i=>d.c[i]).length}/${v.length}</span></div>${ids.map(item).join('')}`}).join('');
  const w=d.w||0,wp=S.goal?Math.min(100,Math.round(w/S.goal*100)):0;
  return `<div class="sel"><button class="btn" data-a="day" data-v="-1" aria-label="Dia anterior">‹</button><select id="sel" aria-label="Escolher dia">${opts}</select><button class="btn" data-a="day" data-v="1" aria-label="Próximo dia">›</button></div>
- <div class="card"><span class="tag t${t}">${NM[t]}</span>
- <div class="row" style="align-items:baseline;margin-top:10px"><span class="pc">${pc}%</span><span class="note" style="margin:0">${done} de ${tot(n)} itens</span></div>
- <div class="bar"><i style="width:${pc}%"></i></div>
- <p class="note" style="margin:0">${pc>=80?'Dia feito ✓ (80% já conta)':'Com 80% o dia já conta como feito'}</p></div>
- ${items}
+ ${n!=HOJE?`<div class="row" style="margin-bottom:12px"><button class="btn" data-a="go" data-v="${HOJE}">Voltar para o dia ${HOJE}</button></div>`:''}
+ <div class="card hero">${anel(pc)}<div><span class="tag t${t}">${NM[t]}</span><p style="margin:8px 0 0;font-weight:800">${fut?'Prévia: este dia ainda não chegou':pc>=80?'Dia feito ✓':prox==null?'Tudo marcado':'Próximo: '+NOMES[prox]}</p><p class="note" style="margin:2px 0 0">${feitos(n)} de ${tot(n)} itens, 80% já conta</p></div></div>
+ ${lista}
  <div class="card"><h3>Água do dia</h3>
  <div class="big">${w} ml <small>de ${S.goal} ml</small></div>
  <div class="bar w"><i style="width:${wp}%"></i></div>
@@ -191,44 +202,47 @@ function rGrade(){
  let h=DS.map(x=>`<div class="h">${x}</div>`).join('');
  for(let n=1;n<=90;n++){const p=pct(n);h+=`<button class="d${feito(n)?' ok':p>0?' pa':''}${n==HOJE?' cur':''}" data-a="go" data-v="${n}" aria-label="Dia ${n}, ${p}%">${n}</button>`}
  return `<h2>90 dias</h2><div class="card"><div class="grid">${h}</div>
- <div class="lg"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Feito (80% ou mais)</span><span><i style="background:#4a3a14;border-color:var(--pa)"></i>Parcial</span><span><i></i>Pendente</span></div>
- <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 é quinta, 24 de dezembro, e o dia 90 é terça, 23 de março de 2027. Hoje é o dia ${HOJE}.</p></div>
+ <div class="lg"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Feito (80% ou mais)</span><span><i style="background:#553044;border-color:var(--pa)"></i>Parcial</span><span><i></i>Pendente</span></div>
+ <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 é quinta, 24 de dezembro, e o dia 90 é terça, 23 de março de 2027. ${dif()<1?'A rotina ainda não começou.':'Hoje é o dia '+HOJE+'.'}</p></div>
  ${PH.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('')}`}
 
 function rBib(){
  const card=(t,l)=>`<div class="card"><h3>${t}</h3>${l.map(e=>`<div class="ex"><strong>${e[0]}</strong><small>${e[1]} · descanso ${e[2]}</small><p class="note" style="margin-top:4px">${e[3]}</p></div>`).join('')}</div>`;
- return `<h2>Biblioteca</h2>${card('Dia A · Parte superior',EX.A)}${card('Dia B · Pernas e condicionamento',EX.B)}
+ return `<h2>Treinos</h2>${card('Dia A · Parte superior',EX.A)}${card('Dia B · Pernas e condicionamento',EX.B)}
  <div class="card"><h3>Como progredir</h3><p style="margin:0">Suba as repetições aos poucos nas semanas seguintes. Só aumente a dificuldade (mochila mais pesada, pés elevados) quando chegar ao topo da faixa em todas as séries.</p></div>
  <div class="card"><h3>Trocas econômicas de proteína</h3><ul><li>Carne</li><li>Ovo</li><li>Frango</li><li>Sardinha em lata</li><li>Fígado</li></ul><p class="note">Sempre com arroz, feijão e legume ou folha barata.</p></div>`}
 
 function stats(){
  let tot=0;for(let n=1;n<=90;n++)if(feito(n))tot++;
  let n=HOJE;if(!feito(n))n--;let st=0;while(n>=1&&feito(n)){st++;n--}
- const w=Math.ceil(S.cur/7);let tr=0,pl=0;
+ const w=Math.ceil(HOJE/7);let tr=0,pl=0;
  for(let i=(w-1)*7+1;i<=Math.min(90,w*7);i++)if(T(i)!='R'){pl++;if(g(i).c[4])tr++}
  return {tot,st,tr,pl}}
 
-function dash(){
- const passados=Math.max(1,HOJE);
- let soma=0,feitosTot=0,agua=0,diasAgua=0,melhor=0,atual=0;
- for(let n=1;n<=90;n++){if(n<=HOJE)soma+=pct(n);if(feito(n)){feitosTot++;atual++;melhor=Math.max(melhor,atual)}else atual=0;const w=g(n).w||0;if(w>0){agua+=w;diasAgua++}}
- const media=Math.round(soma/passados),geral=Math.round(feitosTot/90*100);const med=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;const ult7=[],ant7=[];for(let n=Math.max(1,HOJE-6);n<=HOJE;n++)ult7.push(pct(n));for(let n=Math.max(1,HOJE-13);n<=HOJE-7;n++)ant7.push(pct(n));const tend=ant7.length?med(ult7)-med(ant7):0;
- const ult=[];for(let n=Math.max(1,HOJE-6);n<=HOJE;n++)ult.push(n);
- const barras=ult.map(n=>`<div style="flex:1;text-align:center"><div style="height:70px;display:flex;align-items:flex-end;background:var(--bd);border-radius:8px;overflow:hidden"><i style="display:block;width:100%;height:${pct(n)}%;background:${pct(n)>=80?'var(--ok)':'var(--ac)'}"></i></div><small>${DS[(n-1)%7]}<br>${pct(n)}%</small></div>`).join('');
- const evo=WF.map(f=>{let prim=null,ultv=null;for(let w=1;w<=13;w++){const v=parseFloat((S.weeks[w]||{})[f[0]]);if(!isNaN(v)){if(prim==null)prim=v;ultv=v}}return prim==null?'':`<div class="row" style="justify-content:space-between"><span>${f[1]}</span><b>${prim} → ${ultv}</b></div>`}).join('');
- return `<div class="card"><h3>Dashboard</h3>
- <div class="row" style="align-items:baseline"><span class="pc">${geral}%</span><span class="note" style="margin:0">dos 90 dias feitos (${feitosTot}/90)</span></div>
- <div class="bar"><i style="width:${geral}%"></i></div>
- <div class="st" style="margin-top:12px"><div><b>${media}%</b><span>média até hoje</span></div><div><b>${melhor}</b><span>melhor sequência</span></div><div><b>${diasAgua?Math.round(agua/diasAgua):0} ml</b><span>água por dia (média)</span></div></div>
- <div class="lb">Últimos 7 dias</div><div style="display:flex;gap:6px">${barras}</div>
- ${evo?`<div class="lb">Evolução dos exercícios</div>${evo}`:''}
- <p class="note" style="margin:8px 0 0">${ant7.length?(tend>0?'Você está subindo: +'+tend+'% vs semana passada':tend<0?'Você caiu '+tend+'% vs semana passada':'Mesmo ritmo da semana passada'):'Atualiza sozinho conforme você marca os itens.'}</p></div>`}
+function rDash(){
+ const ate=Math.max(0,Math.min(90,dif())),fech=Math.max(0,Math.min(90,dif()-1));
+ if(!ate)return `<h2>Painel</h2><div class="card"><h3>A rotina começa em 24/12</h3><p class="note">Os números aparecem a partir do dia 1.</p></div>`;
+ const seq=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i),med=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+ const dias=seq(1,ate),base=fech?seq(1,fech):dias,ok=dias.filter(feito).length,s=stats();
+ let melhor=0,at=0;dias.forEach(n=>{at=feito(n)?at+1:0;melhor=Math.max(melhor,at)});
+ const tend=fech>7?med(seq(fech-6,fech).map(pct))-med(seq(Math.max(1,fech-13),fech-7).map(pct)):null;
+ const taxa=ids=>{let a=0,b=0;base.forEach(n=>ids.forEach(i=>{if(i<tot(n)){b++;if(g(n).c[i])a++}}));return b?Math.round(a/b*100):null};
+ const fraco=ORD.map(i=>[i,taxa([i])]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1])[0];
+ const agua=dias.map(n=>g(n).w||0).filter(Boolean),trein=dias.filter(n=>T(n)!='R'),kv=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+ const barra=(nome,v,c)=>`${kv(nome,v+'%')}<div class="bar"><i style="width:${v}%;background:var(--${c})"></i></div>`;
+ const graf=seq(Math.max(1,ate-13),ate).map(n=>`<button data-a="go" data-v="${n}" aria-label="Dia ${n}: ${pct(n)}%" style="flex:1;max-width:34px;height:96px;display:flex;flex-direction:column;justify-content:flex-end;padding:0;border:0;background:none;color:var(--mu);font:11px system-ui"><i style="display:block;width:100%;height:${Math.max(3,pct(n)*.75)}px;border-radius:5px;background:var(--${feito(n)?'ok':'noi'})"></i>${n}</button>`).join('');
+ const evo=WF.map(f=>{const v=seq(1,13).map(w=>parseFloat(String((S.weeks[w]||{})[f[0]]).replace(',','.'))).filter(x=>!isNaN(x));return v.length?kv(f[1],v[0]+' → '+v[v.length-1]):''}).join('');
+ return `<h2>Painel</h2><div class="card hero">${anel(Math.round(ok/90*100))}<div><h3>${ok} de 90 dias feitos</h3><p class="note">Dia ${ate}, faltam ${90-ate}. ${PH[ph(ate)][0]}</p></div></div>
+ <div class="st"><div><b>${s.st}</b><span>dias seguidos</span></div><div><b>${melhor}</b><span>melhor sequência</span></div><div><b>${med(base.map(pct))}%</b><span>média</span></div></div>
+ <div class="card"><h3>Últimos 14 dias</h3><div style="display:flex;gap:4px">${graf}</div><p class="note">${tend==null?'A comparação semanal aparece após 8 dias completos.':`Últimos 7 dias completos contra os anteriores: ${tend>0?'+':''}${tend} pontos.`}</p></div>
+ <div class="card"><h3>Constância por período</h3>${PER.map(p=>barra(p[0],taxa(p[2])||0,p[1])).join('')}${fraco&&fraco[1]<100?`<p class="note">Item que mais falta: <b>${NOMES[fraco[0]]}</b> (${fraco[1]}%).</p>`:''}</div>
+ <div class="card"><h3>Treino, água e fotos</h3>${kv('Treinos feitos',trein.filter(n=>g(n).c[4]).length+' de '+trein.length)}${kv('Treinos nesta semana',s.tr+' de '+s.pl)}${kv('Água, média dos dias registrados',med(agua)+' ml')}${kv('Dias na meta de água',S.goal?agua.filter(w=>w>=S.goal).length:0)}${kv('Fotos marcadas',FOTOS.filter(n=>S.photos[n]).length+' de '+FOTOS.length)}</div>
+ ${evo?`<div class="card"><h3>Evolução dos exercícios</h3>${evo}</div>`:''}`}
 
 function rProg(){
- const s=stats(),wk=WK(),wv=S.weeks[wk]||{};
+ const wk=WK(),wv=S.weeks[wk]||{};
  const chips=Array.from({length:13},(_,i)=>`<button class="${i+1==wk?'on':''}" data-a="wk" data-v="${i+1}">${i+1}</button>`).join('');
- return `<h2>Progresso</h2>${dash()}
- <div class="st"><div><b>${s.st}</b><span>dias seguidos</span></div><div><b>${s.tot}</b><span>dias concluídos</span></div><div><b>${s.tr}/${s.pl}</b><span>treinos na semana</span></div></div>
+ return `<h2>Registro</h2>
  <div class="card"><h3>Registro da semana ${wk}</h3><div class="chips">${chips}</div>
  ${WF.map(f=>`<label>${f[1]}<input inputmode="numeric" data-k="${f[0]}" value="${esc(wv[f[0]])}"></label>`).join('')}
  <p class="note" style="margin:0">Anote o máximo de repetições limpas. Salva sozinho ao digitar.</p></div>
@@ -241,25 +255,27 @@ function rProg(){
  <p class="note">Tudo fica salvo neste navegador. Exporte de vez em quando para não perder seus dados.</p></div>`}
 
 function render(){
- $('#hd').textContent='Dia '+S.cur+' de 90';
+ $('#hd').textContent=dif()<1?'Começa 24/12':'Dia '+S.cur+' de 90';
  $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
- $('#v').innerHTML={hoje:rHoje,grade:rGrade,bib:rBib,prog:rProg}[tab]();
+ $('#v').innerHTML={hoje:rHoje,grade:rGrade,bib:rBib,dash:rDash,prog:rProg}[tab]();
 }
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,v=+b.dataset.v;
+ if(vira())return;
+ if(/^(chk|ex|w|undo)$/.test(a)&&S.cur>dif()){toast('Este dia ainda não chegou');return}
  if(a=='train'){openTrain=!openTrain;S.openTrain=openTrain;save();render();return}
  else if(a=='tab'){tab=b.dataset.t;S.tab=tab;scrollTo(0,0)}
  else if(a=='chk'){const d=D(S.cur);d.c[v]=d.c[v]?0:1}
- else if(a=='ex'){const d=D(S.cur);d.ex=d.ex||[];d.ex[v]=d.ex[v]?0:1}
+ else if(a=='ex'){const d=D(S.cur);d.ex=d.ex||[];d.ex[v]=d.ex[v]?0:1;if(EX[T(S.cur)].every((_,j)=>d.ex[j]))d.c[4]=1;else if(!d.ex[v])d.c[4]=0}
  else if(a=='day')S.cur=Math.min(90,Math.max(1,S.cur+v));
  else if(a=='go'){S.cur=v;tab='hoje';scrollTo(0,0)}
  else if(a=='w'){const d=D(S.cur);d.w+=v;d.l.push(v)}
  else if(a=='undo'){const d=D(S.cur),x=d.l.pop();if(x)d.w=Math.max(0,d.w-x)}
  else if(a=='tm'){tStart(v);return}
  else if(a=='ts'){tEnd=0;S.timer=0;save();clearInterval(tInt);tick();return}
- else if(a=='wk')S.wk=v;
+ else if(a=='wk')wkSel=v;
  else if(a=='phimg'){const f=$('#phfile');f.dataset.n=v;f.click();return}
  else if(a=='ph')S.photos[v]=!S.photos[v];
  else if(a=='imp'){$('#imp').click();return}
@@ -276,17 +292,17 @@ document.addEventListener('change',e=>{
  else if(t.id=='goal')S.goal=Math.max(0,+t.value||0);
  else if(t.id=='phfile'){
   const f=t.files[0];if(!f)return;const n=t.dataset.n,img=new Image();
-  img.onload=()=>{const c=document.createElement('canvas'),m=800,k=Math.min(1,m/Math.max(img.width,img.height));
+  img.onload=()=>{URL.revokeObjectURL(img.src);const c=document.createElement('canvas'),m=800,k=Math.min(1,m/Math.max(img.width,img.height));
    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
    S.photoImg=S.photoImg||{};S.photoImg[n]=c.toDataURL('image/jpeg',.72);S.photos[n]=true;
    save();toast('Foto do dia '+n+' guardada');render()};
-  img.src=URL.createObjectURL(f);return}
+  img.onerror=()=>toast('Não foi possível abrir essa imagem.');img.src=URL.createObjectURL(f);t.value='';return}
  else if(t.id=='imp'){
   const f=t.files[0];if(!f)return;
   if(!confirm('Importar este backup vai substituir os dados atuais. Continuar?')){t.value='';return}
   const r=new FileReader();
-  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o.days!=='object')throw 0;S=Object.assign({},BASE,o);migra();save();toast('Backup importado');render()}catch(x){toast('Arquivo inválido. Escolha um backup .json do alenc.')}};
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o.days!=='object')throw 0;S=Object.assign({},BASE,o);migra();S.cur=HOJE;save();toast('Backup importado');render()}catch(x){toast('Arquivo inválido. Escolha um backup .json do alenc.')}};
   r.readAsText(f);return}
  else return;
  save();render()});
@@ -295,7 +311,12 @@ document.addEventListener('input',e=>{
  const t=e.target;
  if(t.dataset.k){const w=WK();(S.weeks[w]=S.weeks[w]||{})[t.dataset.k]=t.value;save()}});
 
-render();
+function vira(){const x=new Date().toDateString();if(x==hojeStr)return false;hojeStr=x;HOJE=calc();S.cur=HOJE;wkSel=0;save();render();return true}
+setInterval(vira,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)vira()});
+addEventListener('storage',e=>{if(e.key==K&&e.newValue)try{S=Object.assign({},BASE,JSON.parse(e.newValue));render()}catch(x){}});
+
+render();tick();
 if(tEnd&&rem()>0)tInt=setInterval(tick,200);else if(tEnd){tEnd=0;S.timer=0;save()}
 </script>
 </body>
