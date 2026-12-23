@@ -103,7 +103,7 @@ const tot=n=>g(n).n||12,feitos=n=>g(n).c.slice(0,tot(n)).filter(Boolean).length;
 const pct=n=>Math.round(feitos(n)/tot(n)*100);
 const feito=n=>pct(n)>=80;
 // dia certo pela data: dia 1 = 23/12/2026 (quarta), dia 90 = 22/03/2027 (segunda). Voltar/avançar continua valendo na tela.
-const HOJE=(()=>{const a=new Date(2026,11,23),b=new Date();b.setHours(0,0,0,0);return Math.min(90,Math.max(1,Math.floor((b-a)/864e5)+1))})();
+const HOJE=(()=>{const a=new Date(2026,11,24),b=new Date();b.setHours(0,0,0,0);return Math.min(90,Math.max(1,Math.floor((b-a)/864e5)+1))})();
 // dias passados já completos na rotina antiga (8 itens) continuam completos;
 // dias antes da gua sha (11 itens) não perdem porcentagem
 function migra(){if(!S.v2){for(const n in S.days){const d=S.days[n];if(+n<S.cur&&d.c.slice(0,8).filter(Boolean).length==8)d.n=8}S.v2=1}
@@ -116,7 +116,7 @@ const T=n=>['A','B','R','A','B','R','R'][(n-1)%7];
 const ph=n=>n<=21?0:n<=77?1:n<=84?2:3;
 const WK=()=>S.wk||Math.min(13,Math.ceil(S.cur/7));
 const NM={A:'Dia A · Parte superior',B:'Dia B · Pernas e condicionamento',R:'Descanso'};
-const DS=['Qua','Qui','Sex','Sáb','Dom','Seg','Ter'];
+const DS=['Qui','Sex','Sáb','Dom','Seg','Ter','Qua'];
 const IT=[
 ['Acordar e ficar 30 min sem celular e sem nada de tela'],
 ['Ir ao banheiro, escovar os dentes e passar gelo no rosto por 2 a 3 minutos','Use um pano fino e mantenha o gelo em movimento contínuo, sem encostar direto na pele.'],
@@ -192,7 +192,7 @@ function rGrade(){
  for(let n=1;n<=90;n++){const p=pct(n);h+=`<button class="d${feito(n)?' ok':p>0?' pa':''}${n==HOJE?' cur':''}" data-a="go" data-v="${n}" aria-label="Dia ${n}, ${p}%">${n}</button>`}
  return `<h2>90 dias</h2><div class="card"><div class="grid">${h}</div>
  <div class="lg"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Feito (80% ou mais)</span><span><i style="background:#4a3a14;border-color:var(--pa)"></i>Parcial</span><span><i></i>Pendente</span></div>
- <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 é quarta, 23 de dezembro, e o dia 90 é segunda, 22 de março de 2027. Hoje é o dia ${HOJE}.</p></div>
+ <p class="note" style="margin:0">Toque em um dia para abrir em Hoje. O dia 1 é quinta, 24 de dezembro, e o dia 90 é terça, 23 de março de 2027. Hoje é o dia ${HOJE}.</p></div>
  ${PH.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('')}`}
 
 function rBib(){
