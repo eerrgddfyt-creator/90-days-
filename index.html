@@ -28,7 +28,7 @@ h3{font-size:17px;margin:0 0 8px}
 .btn:active{background:var(--ac);color:#06223a}
 .btn.pri{background:var(--ac);color:#06223a;border-color:var(--ac)}
 .bar{height:12px;background:var(--sf2);border-radius:9px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.bar i{transition:width .6s ease;display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
 .bar.w i{background:var(--ac)}
 .pc{font-size:30px;font-weight:800}
 .tag{display:inline-block;border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px}
@@ -208,10 +208,26 @@ function stats(){
  for(let i=(w-1)*7+1;i<=Math.min(90,w*7);i++)if(T(i)!='R'){pl++;if(g(i).c[4])tr++}
  return {tot,st,tr,pl}}
 
+function dash(){
+ const passados=Math.max(1,HOJE);
+ let soma=0,feitosTot=0,agua=0,diasAgua=0,melhor=0,atual=0;
+ for(let n=1;n<=90;n++){if(n<=HOJE)soma+=pct(n);if(feito(n)){feitosTot++;atual++;melhor=Math.max(melhor,atual)}else atual=0;const w=g(n).w||0;if(w>0){agua+=w;diasAgua++}}
+ const media=Math.round(soma/passados),geral=Math.round(feitosTot/90*100);const med=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;const ult7=[],ant7=[];for(let n=Math.max(1,HOJE-6);n<=HOJE;n++)ult7.push(pct(n));for(let n=Math.max(1,HOJE-13);n<=HOJE-7;n++)ant7.push(pct(n));const tend=ant7.length?med(ult7)-med(ant7):0;
+ const ult=[];for(let n=Math.max(1,HOJE-6);n<=HOJE;n++)ult.push(n);
+ const barras=ult.map(n=>`<div style="flex:1;text-align:center"><div style="height:70px;display:flex;align-items:flex-end;background:var(--bd);border-radius:8px;overflow:hidden"><i style="display:block;width:100%;height:${pct(n)}%;background:${pct(n)>=80?'var(--ok)':'var(--ac)'}"></i></div><small>${DS[(n-1)%7]}<br>${pct(n)}%</small></div>`).join('');
+ const evo=WF.map(f=>{let prim=null,ultv=null;for(let w=1;w<=13;w++){const v=parseFloat((S.weeks[w]||{})[f[0]]);if(!isNaN(v)){if(prim==null)prim=v;ultv=v}}return prim==null?'':`<div class="row" style="justify-content:space-between"><span>${f[1]}</span><b>${prim} → ${ultv}</b></div>`}).join('');
+ return `<div class="card"><h3>Dashboard</h3>
+ <div class="row" style="align-items:baseline"><span class="pc">${geral}%</span><span class="note" style="margin:0">dos 90 dias feitos (${feitosTot}/90)</span></div>
+ <div class="bar"><i style="width:${geral}%"></i></div>
+ <div class="st" style="margin-top:12px"><div><b>${media}%</b><span>média até hoje</span></div><div><b>${melhor}</b><span>melhor sequência</span></div><div><b>${diasAgua?Math.round(agua/diasAgua):0} ml</b><span>água por dia</span></div></div>
+ <div class="lb">Últimos 7 dias</div><div style="display:flex;gap:6px">${barras}</div>
+ ${evo?`<div class="lb">Evolução dos exercícios</div>${evo}`:''}
+ <p class="note" style="margin:8px 0 0">${ant7.length?(tend>0?'Você está subindo: +'+tend+'% vs semana passada':tend<0?'Você caiu '+tend+'% vs semana passada':'Mesmo ritmo da semana passada'):'Atualiza sozinho conforme você marca os itens.'}</p></div>`}
+
 function rProg(){
  const s=stats(),wk=WK(),wv=S.weeks[wk]||{};
  const chips=Array.from({length:13},(_,i)=>`<button class="${i+1==wk?'on':''}" data-a="wk" data-v="${i+1}">${i+1}</button>`).join('');
- return `<h2>Progresso</h2>
+ return `<h2>Progresso</h2>${dash()}
  <div class="st"><div><b>${s.st}</b><span>dias seguidos</span></div><div><b>${s.tot}</b><span>dias concluídos</span></div><div><b>${s.tr}/${s.pl}</b><span>treinos na semana</span></div></div>
  <div class="card"><h3>Registro da semana ${wk}</h3><div class="chips">${chips}</div>
  ${WF.map(f=>`<label>${f[1]}<input inputmode="numeric" data-k="${f[0]}" value="${esc(wv[f[0]])}"></label>`).join('')}
