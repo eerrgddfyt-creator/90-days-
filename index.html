@@ -219,7 +219,7 @@ function dash(){
  return `<div class="card"><h3>Dashboard</h3>
  <div class="row" style="align-items:baseline"><span class="pc">${geral}%</span><span class="note" style="margin:0">dos 90 dias feitos (${feitosTot}/90)</span></div>
  <div class="bar"><i style="width:${geral}%"></i></div>
- <div class="st" style="margin-top:12px"><div><b>${media}%</b><span>média até hoje</span></div><div><b>${melhor}</b><span>melhor sequência</span></div><div><b>${g(HOJE).w||0} ml</b><span>água hoje</span></div></div>
+ <div class="st" style="margin-top:12px"><div><b>${media}%</b><span>média até hoje</span></div><div><b>${melhor}</b><span>melhor sequência</span></div><div><b>${(()=>{let t=0;for(let n=1;n<=90;n++)if(T(n)!='R'&&g(n).c[4])t++;return t})()}</b><span>treinos feitos</span></div></div>
  <div class="lb">Últimos 7 dias</div><div style="display:flex;gap:6px">${barras}</div>
  ${evo?`<div class="lb">Evolução dos exercícios</div>${evo}`:''}
  <p class="note" style="margin:8px 0 0">${ant7.length?(tend>0?'Você está subindo: +'+tend+'% vs semana passada':tend<0?'Você caiu '+tend+'% vs semana passada':'Mesmo ritmo da semana passada'):'Atualiza sozinho conforme você marca os itens.'}</p></div>`}
